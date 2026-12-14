@@ -51,13 +51,14 @@ export default function ProductDetailsScreen() {
         {intelligence && (
           <ProductIntelligenceCard
             item={intelligence}
+            unit={product.unit}
             onDetails={() => router.push(`/(tabs)/more/intelligence/${product.id}`)}
           />
         )}
         <ProductValuesCard product={product} />
         <ProductInformationCard product={product} categoryName={categoryName} supplierName={supplierName} />
         {!!product.description?.trim() && <ProductDescriptionCard description={product.description} />}
-        <ProductMovementsCard movements={movements} />
+        <ProductMovementsCard movements={movements} unit={product.unit} />
         {isAdmin && (
           <ProductDetailsActions
             product={product}
@@ -71,3 +72,4 @@ export default function ProductDetailsScreen() {
     </View>
   );
 }
+

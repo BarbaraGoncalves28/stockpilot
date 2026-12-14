@@ -90,3 +90,15 @@ backups/
 *.bak
 *.bak-*
 *.bak_*
+
+# Temporary working copies
+*.bak2
+*.bak3
+*.before-*
+
+# Project backup directory
+/stockpilot-backups/
+
+# Local stock intelligence inspection files
+mobile/stock-intelligence-inspection.txt
+mobile/stock-intelligence-parte2.txt

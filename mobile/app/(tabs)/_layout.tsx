@@ -9,7 +9,8 @@ export default function TabsLayout() {
       tabBar={(props) => <BottomNavigation {...props} />}
       screenOptions={{
         headerShown: true,
-        header: () => <AppNavbar />,
+        header: ({ route }) =>
+        route.name === "more" ? null : <AppNavbar />,
         tabBarHideOnKeyboard: true,
         tabBarStyle: {
           backgroundColor: "#050B14",

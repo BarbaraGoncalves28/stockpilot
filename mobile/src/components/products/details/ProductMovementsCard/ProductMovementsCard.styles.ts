@@ -1,7 +1,17 @@
 import { StyleSheet } from "react-native";
 
 export const movementsStyles = StyleSheet.create({
-  container: {
+    accent: {
+    position: "absolute",
+    left: 0,
+    top: 0,
+    bottom: 0,
+    width: 6,
+    backgroundColor: "#00E599",
+    borderTopLeftRadius: 14,
+    borderBottomLeftRadius: 14,
+  },container: {
+    overflow: "hidden",
     backgroundColor: "#0D1520",
     borderWidth: 0.6,
     borderColor: "#1E2A3B",
@@ -14,10 +24,20 @@ export const movementsStyles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
   },
+  viewAllButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 20,
+    backgroundColor: "#092337",
+    marginLeft: 8,
+  },
   link: {
     color: "#00E599",
-    fontSize: 12,
-    fontWeight: "700",
+    fontSize: 10,
+    fontWeight: "600",
   },
   separator: {
     height: 1,
@@ -29,15 +49,23 @@ export const movementsStyles = StyleSheet.create({
     textAlign: "center",
     paddingVertical: 12,
   },
+  movementsInner: {
+    borderWidth: 1,
+    borderColor: "#1E2A3B",
+    borderRadius: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    gap: 10,
+  },
   movement: {
     flexDirection: "row",
     alignItems: "center",
     gap: 11,
   },
   movementIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: 10,
+    width: 53,
+    height: 53,
+    borderRadius: 28,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -65,3 +93,4 @@ export const movementsStyles = StyleSheet.create({
     textAlign: "right",
   },
 });
+

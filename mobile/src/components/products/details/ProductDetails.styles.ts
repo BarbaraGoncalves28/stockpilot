@@ -59,15 +59,8 @@ export const styles = StyleSheet.create({
   movementDate: { color: palette.secondary, fontSize: 11 },
   movementAmount: { color: palette.text, fontSize: 12, fontWeight: "700", textAlign: "right" },
   emptyText: { color: palette.secondary, fontSize: 12, textAlign: "center", paddingVertical: 12 },
-  actionButton: { borderRadius: 12, paddingVertical: 14, alignItems: "center", justifyContent: "center", borderWidth: 1 },
-  editButton: { backgroundColor: palette.green, borderColor: palette.green },
-  deactivateButton: { backgroundColor: "rgba(255,51,102,0.08)", borderColor: "rgba(255,51,102,0.4)" },
-  restoreButton: { backgroundColor: "rgba(0,229,153,0.08)", borderColor: "rgba(0,229,153,0.4)" },
-  actionText: { fontSize: 13, fontWeight: "700" },
-  editText: { color: "#050B14" },
-  dangerText: { color: palette.red },
-  restoreText: { color: palette.green },
 });
+
 
 
 
