@@ -24,6 +24,7 @@ import type {
   Supplier,
 } from "../../../../src/modules/suppliers/supplier.types";
 import { colors } from "../../../../src/theme/colors";
+import { FadeIn } from "../../../../src/components/motion";
 import {
   radius,
   shadows,
@@ -449,7 +450,11 @@ export default function SuppliersScreen() {
           keyExtractor={(item) =>
             String(item.id)
           }
-          renderItem={renderSupplier}
+          renderItem={(info) => (
+            <FadeIn index={info.index} delay={60}>
+              {renderSupplier(info)}
+            </FadeIn>
+          )}
           ListEmptyComponent={renderEmpty}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={

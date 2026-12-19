@@ -9,6 +9,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 
 import { colors } from "../../../src/theme/colors";
+import { FadeIn } from "../../../src/components/motion";
 import {
   radius,
   shadows,
@@ -81,7 +82,7 @@ export default function MoreScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
       >
-        <View style={styles.header}>
+        <FadeIn index={0} style={styles.header}>
           <Text style={styles.eyebrow}>
             CONFIGURAÇÕES
           </Text>
@@ -94,9 +95,9 @@ export default function MoreScreen() {
             Gerencie recursos e configurações do
             StockPilot.
           </Text>
-        </View>
+        </FadeIn>
 
-        <View style={styles.section}>
+        <FadeIn index={1} style={styles.section}>
           <Text style={styles.sectionTitle}>
             Cadastros
           </Text>
@@ -123,15 +124,15 @@ export default function MoreScreen() {
               icon="business-outline"
               title="Fornecedores"
               description="Gerencie os fornecedores dos seus produtos."
-              accent={colors.teal[500]}
+              accent={colors.neon.blue}
               onPress={() =>
                 router.push("/(tabs)/more/suppliers")
               }
             />
           </View>
-        </View>
+        </FadeIn>
 
-        <View style={styles.section}>
+        <FadeIn index={2} style={styles.section}>
           <Text style={styles.sectionTitle}>
             Inteligência
           </Text>
@@ -175,9 +176,9 @@ export default function MoreScreen() {
     color={colors.text.muted}
   />
 </Pressable>
-        </View>
+        </FadeIn>
 
-        <View style={styles.section}>
+        <FadeIn index={3} style={styles.section}>
           <Text style={styles.sectionTitle}>
             Conta
           </Text>
@@ -208,9 +209,9 @@ export default function MoreScreen() {
               </Text>
             </View>
           </View>
-        </View>
+        </FadeIn>
 
-        <View style={styles.footer}>
+        <FadeIn index={4} style={styles.footer}>
           <Text style={styles.footerTitle}>
             StockPilot
           </Text>
@@ -218,7 +219,7 @@ export default function MoreScreen() {
           <Text style={styles.footerText}>
             Gestão inteligente de estoque.
           </Text>
-        </View>
+        </FadeIn>
       </ScrollView>
     </View>
   );

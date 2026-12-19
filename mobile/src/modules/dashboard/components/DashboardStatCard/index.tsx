@@ -1,6 +1,8 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Text, View } from "react-native";
 
+import { AnimatedNumber, PressableScale } from "../../../../components/motion";
+
 import { styles } from "./DashboardStatCard.styles";
 
 export type DashboardStatAccent =
@@ -16,6 +18,8 @@ type DashboardStatCardProps = {
   periodLabel: string;
   icon: React.ComponentProps<typeof Ionicons>["name"];
   accent: DashboardStatAccent;
+  countDelay?: number;
+  onPress?: () => void;
 };
 
 const accentColors: Record<
@@ -70,11 +74,17 @@ export function DashboardStatCard({
   periodLabel,
   icon,
   accent,
+  countDelay = 0,
+  onPress,
 }: DashboardStatCardProps) {
   const theme = accentColors[accent];
 
   return (
-    <View
+    <PressableScale
+      accessibilityRole="button"
+      accessibilityLabel={`${label}: ${value}`}
+      onPress={onPress}
+      scaleTo={0.96}
       style={[
         styles.card,
         {
@@ -84,6 +94,11 @@ export function DashboardStatCard({
         },
       ]}
     >
+      <View
+        pointerEvents="none"
+        style={[styles.glow, { backgroundColor: theme.glow }]}
+      />
+
       <View style={styles.cardHeader}>
         <View
           style={[
@@ -116,13 +131,13 @@ export function DashboardStatCard({
         {label}
       </Text>
 
-      <Text
+      <AnimatedNumber
+        value={value}
+        delay={countDelay}
         numberOfLines={1}
         adjustsFontSizeToFit
         style={styles.value}
-      >
-        {value.toLocaleString("pt-BR")}
-      </Text>
+      />
 
       <View
         style={{
@@ -148,6 +163,6 @@ export function DashboardStatCard({
           {`+${trend.toLocaleString("pt-BR")} ${periodLabel}`}
         </Text>
       </View>
-    </View>
+    </PressableScale>
   );
 }

@@ -26,35 +26,35 @@ export const radius = {
 
 export const shadows = {
   soft: {
-    shadowColor: "#172033",
+    shadowColor: "#000000",
     shadowOffset: {
       width: 0,
-      height: 4,
+      height: 6,
     },
-    shadowOpacity: 0.06,
-    shadowRadius: 12,
+    shadowOpacity: 0.28,
+    shadowRadius: 14,
     elevation: 3,
   },
 
   medium: {
-    shadowColor: "#172033",
-    shadowOffset: {
-      width: 0,
-      height: 8,
-    },
-    shadowOpacity: 0.08,
-    shadowRadius: 20,
-    elevation: 5,
-  },
-
-  floating: {
-    shadowColor: "#635BFF",
+    shadowColor: "#000000",
     shadowOffset: {
       width: 0,
       height: 10,
     },
-    shadowOpacity: 0.16,
-    shadowRadius: 24,
+    shadowOpacity: 0.36,
+    shadowRadius: 22,
+    elevation: 6,
+  },
+
+  floating: {
+    shadowColor: "#00E599",
+    shadowOffset: {
+      width: 0,
+      height: 8,
+    },
+    shadowOpacity: 0.35,
+    shadowRadius: 20,
     elevation: 8,
   },
 } as const;

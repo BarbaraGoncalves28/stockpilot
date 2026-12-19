@@ -1,6 +1,7 @@
 import { ActivityIndicator, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
+import { AnimatedNumber, FadeIn, GrowBar } from "../../../../components/motion";
 import type { MovementChartViewItem } from "../../utils/dashboard.utils";
 import { MovementPeriodSelect } from "../MovementPeriodSelect";
 import { styles } from "./MovementChart.styles";
@@ -58,10 +59,13 @@ export function MovementChart({
           </View>
 
           <View style={styles.totalContainer}>
-            <Text style={[styles.totalValue, { color }]}>
-              {type === "entries" ? "+" : "-"}
-              {total.toLocaleString("pt-BR")}
-            </Text>
+            <AnimatedNumber
+              value={total}
+              format={(value) =>
+                `${type === "entries" ? "+" : "-"}${Math.round(value).toLocaleString("pt-BR")}`
+              }
+              style={[styles.totalValue, { color }]}
+            />
             <Text style={styles.totalCaption}>produtos</Text>
           </View>
         </View>
@@ -89,7 +93,7 @@ export function MovementChart({
             ))}
 
             <View style={styles.barsContainer}>
-              {panelData.map((item) => {
+              {panelData.map((item, index) => {
                 const value = item[type];
                 const height = axisMax > 0
                   ? (value / axisMax) * 76
@@ -98,12 +102,17 @@ export function MovementChart({
                 return (
                   <View key={item.date} style={styles.barColumn}>
                     <View style={styles.barArea}>
-                      <View
+                      <GrowBar
+                        height={Math.max(height, 3)}
+                        delay={150 + index * 45}
                         style={[
                           styles.bar,
                           {
-                            height: Math.max(height, 3),
                             backgroundColor: color,
+                            shadowColor: color,
+                            shadowOpacity: 0.55,
+                            shadowRadius: 6,
+                            shadowOffset: { width: 0, height: 0 },
                           },
                         ]}
                       />
@@ -179,10 +188,10 @@ export function MovementChart({
           </Text>
         </View>
       ) : (
-        <View style={styles.panels}>
+        <FadeIn key={selectedPeriod} duration={360} style={styles.panels}>
           {renderPanel("Entradas", totalEntries, GREEN, "entries")}
           {renderPanel("Saídas", totalExits, RED, "exits")}
-        </View>
+        </FadeIn>
       )}
     </View>
   );

@@ -17,6 +17,11 @@ import MovementSearch from "../../../src/components/movements/MovementSearch";
 import MovementsFilters from "../../../src/components/movements/MovementsFilters";
 
 import { styles } from "./movements.styles";
+import {
+  AnimatedNumber,
+  FadeIn,
+  PressableScale,
+} from "../../../src/components/motion";
 
 export default function MovementsScreen() {
   const { accessToken, user } = useAuth();
@@ -60,15 +65,16 @@ export default function MovementsScreen() {
           />
         }
       >
-        <View style={styles.topRow}>
+        <FadeIn from="down" distance={12} style={styles.topRow}>
           <View style={styles.summary}>
             <Text style={styles.summaryLabel}>
               Total de movimentações
             </Text>
 
-            <Text style={styles.summaryValue}>
-              {counts.ALL}
-            </Text>
+            <AnimatedNumber
+              value={Number(counts.ALL) || 0}
+              style={styles.summaryValue}
+            />
 
             <View style={styles.percentageRow}>
               {percentageChange !== null && (
@@ -101,7 +107,7 @@ export default function MovementsScreen() {
           </View>
 
           {user?.role === "ADMIN" && (
-            <Pressable
+            <PressableScale
               onPress={() =>
                 router.push("/(tabs)/movement-create")
               }
@@ -115,9 +121,9 @@ export default function MovementsScreen() {
               <Text style={styles.addButtonText}>
                 Nova movimentação
               </Text>
-            </Pressable>
+            </PressableScale>
           )}
-        </View>
+        </FadeIn>
 
         <MovementSearch
           value={searchInput}
@@ -225,11 +231,10 @@ export default function MovementsScreen() {
 
         {!error && filteredMovements.length > 0 ? (
           <View style={styles.list}>
-            {paginatedMovements.map((movement) => (
-              <MovementCard
-                key={movement.id}
-                movement={movement}
-              />
+            {paginatedMovements.map((movement, index) => (
+              <FadeIn key={movement.id} index={index} delay={60}>
+                <MovementCard movement={movement} />
+              </FadeIn>
             ))}
           </View>
         ) : null}

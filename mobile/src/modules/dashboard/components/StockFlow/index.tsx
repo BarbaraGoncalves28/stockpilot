@@ -7,6 +7,7 @@ import {
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import Svg, { Circle } from "react-native-svg";
 
+import { AnimatedNumber } from "../../../../components/motion";
 import type { DashboardSummary } from "../../dashboard.types";
 import { useStockFlow } from "../../hooks/useStockFlow";
 import {
@@ -14,6 +15,18 @@ import {
   formatTurnoverRate,
 } from "../../utils/dashboard.utils";
 import { styles } from "./StockFlow.styles";
+
+function flowFormatter(target: number, prefix: string) {
+  return (value: number) => {
+    const shown = value === target
+      ? target
+      : Number.isInteger(target)
+        ? Math.round(value)
+        : Math.round(value * 10) / 10;
+
+    return `${prefix}${formatDashboardNumber(shown)}`;
+  };
+}
 
 type StockFlowProps = {
   summary: DashboardSummary;
@@ -140,9 +153,11 @@ export function StockFlow({
               />
 
               <View style={styles.flowContent}>
-                <Text style={[styles.flowValue, { color: "#FFFFFF" }]}>
-                  +{formatDashboardNumber(summary.period_entries)}
-                </Text>
+                <AnimatedNumber
+                  value={Number(summary.period_entries)}
+                  format={flowFormatter(Number(summary.period_entries), "+")}
+                  style={[styles.flowValue, { color: "#FFFFFF" }]}
+                />
 
                 <Text style={styles.flowUnit}>produtos</Text>
               </View>
@@ -167,9 +182,11 @@ export function StockFlow({
               />
 
               <View style={styles.flowContent}>
-                <Text style={[styles.flowValue, { color: "#FFFFFF" }]}>
-                  -{formatDashboardNumber(summary.period_exits)}
-                </Text>
+                <AnimatedNumber
+                  value={Number(summary.period_exits)}
+                  format={flowFormatter(Number(summary.period_exits), "-")}
+                  style={[styles.flowValue, { color: "#FFFFFF" }]}
+                />
 
                 <Text style={styles.flowUnit}>produtos</Text>
               </View>
@@ -194,17 +211,19 @@ export function StockFlow({
               />
 
               <View style={styles.flowContent}>
-                <Text
+                <AnimatedNumber
+                  value={Number(summary.period_balance)}
+                  format={flowFormatter(
+                    Number(summary.period_balance),
+                    balance > 0 ? "+" : "",
+                  )}
                   style={[
                     styles.flowValue,
                     {
                       color: balance >= 0 ? "#00E599" : "#FF3366",
                     },
                   ]}
-                >
-                  {balance > 0 ? "+" : ""}
-                  {formatDashboardNumber(summary.period_balance)}
-                </Text>
+                />
 
                 <Text style={styles.flowUnit}>produtos</Text>
               </View>

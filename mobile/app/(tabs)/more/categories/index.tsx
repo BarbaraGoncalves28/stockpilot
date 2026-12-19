@@ -20,6 +20,7 @@ import type {
   Category,
 } from "../../../../src/modules/categories/category.types";
 import { colors } from "../../../../src/theme/colors";
+import { FadeIn } from "../../../../src/components/motion";
 import {
   radius,
   shadows,
@@ -301,7 +302,11 @@ function handlePageChange(targetPage: number) {
         keyExtractor={(item) =>
           String(item.id)
         }
-        renderItem={renderCategory}
+        renderItem={(info) => (
+          <FadeIn index={info.index} delay={60}>
+            {renderCategory(info)}
+          </FadeIn>
+        )}
         contentContainerStyle={
           categories.length === 0
             ? styles.emptyList

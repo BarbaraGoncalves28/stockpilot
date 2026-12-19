@@ -1,2 +1,3 @@
 export { colors } from "./colors";
-export { spacing } from "./spacing";
+export { spacing, radius, shadows } from "./spacing";
+export { motion } from "./motion";

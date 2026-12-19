@@ -10,6 +10,12 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
+import {
+  AmbientGlow,
+  FadeIn,
+  Floating,
+  PressableScale,
+} from "../../components/motion";
 import RegisterField from "./RegisterField";
 import { useRegister } from "./useRegister";
 import { C, s } from "../../styles/screens/register.styles";
@@ -35,6 +41,7 @@ export default function RegisterScreen() {
 
   return (
     <SafeAreaView style={s.safe}>
+      <AmbientGlow />
       <KeyboardAvoidingView
         style={s.flex}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -44,17 +51,17 @@ export default function RegisterScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <View style={[s.card, compact && s.cardCompact]}>
+          <FadeIn from="scale" duration={600} style={[s.card, compact && s.cardCompact]}>
             <View style={s.brand}>
-              <View style={s.brandTop}>
+              <FadeIn from="left" delay={150} style={s.brandTop}>
                 <Image
                   source={require("../../../assets/img/logo.png")}
                   style={s.logo}
                   resizeMode="contain"
                 />
-              </View>
+              </FadeIn>
 
-              <View style={s.intro}>
+              <FadeIn index={3} delay={150} style={s.intro}>
                 <Text style={s.tagline}>
                   Vamos começar?
                 </Text>
@@ -63,18 +70,20 @@ export default function RegisterScreen() {
                 maxWidth: "40%" }]}>
                   Crie sua conta e tenha acesso a todas as funcionalidades do StockPilot.
                 </Text>
-              </View>
+              </FadeIn>
 
-              <View pointerEvents="none" style={s.photoArea}>
+              <FadeIn from="right" delay={250} distance={30} pointerEvents="none" style={s.photoArea}>
+                <Floating distance={4} style={{ flex: 1 }}>
                 <Image
                   source={require("../../../assets/img/cell-dashboard.jpg")}
                   style={s.statusImage}
                   resizeMode="cover"
                 />
-              </View>
+                </Floating>
+              </FadeIn>
             </View>
 
-            <View style={s.benefits}>
+            <FadeIn index={5} delay={150} style={s.benefits}>
               <View style={s.benefit}>
                 <Ionicons name="layers-outline" size={20} color={C.green} />
                 <Text style={s.benefitText}>Gestão completa{"\n"}do seu estoque</Text>
@@ -89,9 +98,9 @@ export default function RegisterScreen() {
                 <Ionicons name="globe-outline" size={20} color={C.green} />
                 <Text style={s.benefitText}>Acesse de{"\n"}qualquer lugar</Text>
               </View>
-            </View>
+            </FadeIn>
 
-            <View style={s.formPanel}>
+            <FadeIn index={7} delay={150} style={s.formPanel}>
               <Text style={s.title}>Criar conta</Text>
               <Text style={s.subtitle}>
                 Preencha os dados abaixo para começar.
@@ -133,12 +142,9 @@ export default function RegisterScreen() {
 
                 {!!error && <Text style={s.error}>{error}</Text>}
 
-                <Pressable
-                  style={({ pressed }) => [
-                    s.submit,
-                    pressed && s.submitPressed,
-                    loading && { opacity: 0.65 },
-                  ]}
+                <PressableScale
+                  accessibilityRole="button"
+                  style={[s.submit, loading && { opacity: 0.65 }]}
                   onPress={handleRegister}
                   disabled={loading}
                 >
@@ -148,7 +154,7 @@ export default function RegisterScreen() {
                   {!loading && (
                     <Ionicons name="arrow-forward" size={18} color={C.bg} />
                   )}
-                </Pressable>
+                </PressableScale>
               </View>
 
               <View style={[s.mobileFooter, { justifyContent: "center" }]}>
@@ -167,8 +173,8 @@ export default function RegisterScreen() {
                 <View style={s.footerDivider} />
                 <Text style={s.footerPhrase}>Seu estoque sob controle.</Text>
               </View>
-            </View>
-          </View>
+            </FadeIn>
+          </FadeIn>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

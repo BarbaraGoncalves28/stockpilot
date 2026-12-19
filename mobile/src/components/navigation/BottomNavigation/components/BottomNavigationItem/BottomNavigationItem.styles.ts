@@ -3,20 +3,20 @@ import { StyleSheet } from "react-native";
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    height: 52,
+    height: 50,
     alignItems: "center",
     justifyContent: "center",
-    gap: 2,
+    gap: 3,
   },
   icon: {
-    height: 23,
+    height: 24,
     alignItems: "center",
     justifyContent: "center",
   },
   label: {
-    fontSize: 8,
+    fontSize: 10,
     fontWeight: "500",
-    lineHeight: 11,
+    lineHeight: 13,
   },
   activeLabel: {
     color: "#00E599",
@@ -24,15 +24,5 @@ export const styles = StyleSheet.create({
   },
   inactiveLabel: {
     color: "#8B9BB4",
-  },
-  indicator: {
-    width: 34,
-    height: 3,
-    borderRadius: 3,
-    backgroundColor: "#00E599",
-    marginTop: 2,
-  },
-  indicatorInactive: {
-    opacity: 0,
   },
 });
