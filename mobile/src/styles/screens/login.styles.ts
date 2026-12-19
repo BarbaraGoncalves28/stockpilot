@@ -16,6 +16,7 @@ export const s = StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: C.bg,
+    overflow: "hidden",
   },
   flex: {
     flex: 1,
@@ -25,7 +26,6 @@ export const s = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     padding: 20,
-    backgroundColor: C.bg,
   },
   card: {
     width: "100%",
@@ -37,8 +37,13 @@ export const s = StyleSheet.create({
     backgroundColor: C.panel,
     borderWidth: 1,
     borderColor: C.border,
-    borderRadius: 17,
+    borderRadius: 20,
     overflow: "hidden",
+    shadowColor: "#000000",
+    shadowOffset: { width: 0, height: 18 },
+    shadowOpacity: 0.45,
+    shadowRadius: 36,
+    elevation: 12,
   },
   cardCompact: {
     maxWidth: 460,
@@ -59,8 +64,8 @@ export const s = StyleSheet.create({
     alignItems: "flex-start",
   },
   logo: {
-    width: 220,
-    height: 80,
+    width: 168,
+    height: 48,
   },
   intro: {
     marginTop: 22,
@@ -102,7 +107,7 @@ export const s = StyleSheet.create({
     position: "absolute",
     top: -16,
     right: -16,
-    width: "49%",
+    width: "44%",
     height: 176,
     overflow: "hidden",
     borderLeftWidth: 1,
@@ -218,9 +223,19 @@ export const s = StyleSheet.create({
     backgroundColor: C.input,
     marginBottom: 15,
   },
+  fieldFocused: {
+    borderColor: C.green,
+    backgroundColor: "rgba(0, 229, 153, 0.06)",
+    shadowColor: C.green,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.35,
+    shadowRadius: 10,
+    elevation: 4,
+  },
   input: {
     flex: 1,
     minWidth: 0,
+    outlineWidth: 0,
     color: C.white,
     fontSize: 13,
     paddingHorizontal: 13,
@@ -276,6 +291,11 @@ export const s = StyleSheet.create({
     justifyContent: "center",
     flexDirection: "row",
     gap: 13,
+    shadowColor: C.green,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.4,
+    shadowRadius: 18,
+    elevation: 8,
   },
   submitPressed: {
     opacity: 0.78,

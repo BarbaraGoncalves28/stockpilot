@@ -24,6 +24,7 @@ import type {
   Supplier,
 } from "../../../../src/modules/suppliers/supplier.types";
 import { colors } from "../../../../src/theme/colors";
+import { FadeIn, PressableScale } from "../../../../src/components/motion";
 import {
   radius,
   shadows,
@@ -362,24 +363,24 @@ export default function SuppliersScreen() {
             </Text>
           </View>
 
-          {isAdmin ? ( 
-            <Pressable
+          {isAdmin ? (
+            <PressableScale
+              accessibilityRole="button"
+              accessibilityLabel="Novo fornecedor"
               onPress={() =>
                 router.push(
                   "/(tabs)/more/suppliers/create",
                 )
               }
-              style={({ pressed }) => [
-                styles.addButton,
-                pressed && styles.addButtonPressed,
-              ]}
+              style={styles.addButton}
             >
               <Ionicons
                 name="add"
-                size={23}
+                size={20}
                 color={colors.text.inverse}
               />
-            </Pressable>
+              <Text style={styles.addButtonText}>Novo</Text>
+            </PressableScale>
           ) : null}
         </View>
 
@@ -449,7 +450,11 @@ export default function SuppliersScreen() {
           keyExtractor={(item) =>
             String(item.id)
           }
-          renderItem={renderSupplier}
+          renderItem={(info) => (
+            <FadeIn index={info.index} delay={60}>
+              {renderSupplier(info)}
+            </FadeIn>
+          )}
           ListEmptyComponent={renderEmpty}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={
@@ -547,8 +552,10 @@ const styles = StyleSheet.create({
   },
 
   addButton: {
-    width: 46,
-    height: 46,
+    height: 44,
+    flexDirection: "row",
+    gap: 6,
+    paddingHorizontal: spacing[4],
     borderRadius: radius.md,
     backgroundColor: colors.brand[500],
     alignItems: "center",
@@ -556,9 +563,10 @@ const styles = StyleSheet.create({
     ...shadows.floating,
   },
 
-  addButtonPressed: {
-    opacity: 0.85,
-    transform: [{ scale: 0.97 }],
+  addButtonText: {
+    color: colors.text.inverse,
+    fontSize: 14,
+    fontWeight: "800",
   },
 
   searchContainer: {

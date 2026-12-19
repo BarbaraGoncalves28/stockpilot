@@ -28,14 +28,17 @@ export default function RegisterField({
   autoCapitalize = "sentences",
 }: RegisterFieldProps) {
   const [visible, setVisible] = useState(false);
+  const [focused, setFocused] = useState(false);
 
   return (
-    <View style={s.field}>
-      <Ionicons name={icon} size={18} color={C.muted} />
+    <View style={[s.field, focused && s.fieldFocused]}>
+      <Ionicons name={icon} size={18} color={focused ? C.green : C.muted} />
       <TextInput
         style={s.input}
         value={value}
         onChangeText={onChangeText}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         placeholder={placeholder}
         placeholderTextColor={C.muted}
         secureTextEntry={password && !visible}

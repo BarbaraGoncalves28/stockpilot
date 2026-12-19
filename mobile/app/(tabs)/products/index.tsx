@@ -12,6 +12,7 @@ import { ProductCard } from "../../../src/components/products/ProductCard";
 import { ProductsFilters, type StockFilter } from "../../../src/components/products/ProductsFilters";
 import { CategoryFilterModal } from "../../../src/components/products/CategoryFilterModal";
 import { styles } from "./products.styles";
+import { FadeIn, PressableScale, Skeleton } from "../../../src/components/motion";
 
 export default function ProductsScreen() {
   const { accessToken, user } = useAuth();
@@ -104,24 +105,26 @@ export default function ProductsScreen() {
       <FlatList
         data={paginatedProducts}
         keyExtractor={(item) => String(item.id)}
-        renderItem={({ item }) => (
-          <ProductCard product={item} onPress={() => router.push(`/(tabs)/products/${item.id}`)} />
+        renderItem={({ item, index }) => (
+          <FadeIn index={index} delay={80}>
+            <ProductCard product={item} onPress={() => router.push(`/(tabs)/products/${item.id}`)} />
+          </FadeIn>
         )}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => loadProducts(search, true)} tintColor="#00E599" />}
         ListHeaderComponent={
-          <View>
-<View style={styles.heading}>
+          <FadeIn from="down" distance={12}>
+            <View style={styles.heading}>
               <View style={styles.headingText}>
                 <Text style={styles.title}>Produtos</Text>
-                <Text style={styles.subtitle}>Gerencie seus produtos de forma prática{"\n"}e mantenha seu estoque sempre em dia.</Text>
+                <Text style={styles.subtitle}>Gerencie seus produtos e mantenha seu estoque sempre em dia.</Text>
               </View>
               {user.role === "ADMIN" && (
-                <TouchableOpacity style={styles.addButton} onPress={() => router.push("/(tabs)/products/create")}>
+                <PressableScale style={styles.addButton} onPress={() => router.push("/(tabs)/products/create")}>
                   <Ionicons name="add" size={25} color="#050B14" />
                   <Text style={styles.addText}>Novo produto</Text>
-                </TouchableOpacity>
+                </PressableScale>
               )}
             </View>
 
@@ -170,11 +173,17 @@ export default function ProductsScreen() {
                 </TouchableOpacity>
               </View>
             ) : null}
-          </View>
+          </FadeIn>
         }
         ListEmptyComponent={
           <View style={styles.empty}>
-            {loading ? <ActivityIndicator color="#00E599" /> : (
+            {loading ? (
+              <View style={{ width: "100%", gap: 12 }}>
+                {[0, 1, 2].map((key) => (
+                  <Skeleton key={key} height={92} radius={16} />
+                ))}
+              </View>
+            ) : (
               <>
                 <Ionicons name="cube-outline" size={36} color="#8B9BB4" />
                 <Text style={styles.emptyTitle}>Nenhum produto encontrado</Text>

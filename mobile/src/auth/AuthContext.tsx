@@ -1,18 +1,15 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useMemo,
   useState,
   type ReactNode,
 } from "react";
 
-type AuthUser = {
-  id: number;
-  name: string;
-  email: string;
-  role: string;
-  is_active: boolean;
-};
+import { logout as logoutRequest, type AuthUser } from "./authService";
+
+export type { AuthUser };
 
 type AuthContextData = {
   user: AuthUser | null;
@@ -24,7 +21,10 @@ type AuthContextData = {
     accessToken: string,
     refreshToken: string,
   ) => void;
-  signOut: () => void;
+  /** Atualiza os dados do usuário logado (ex.: após editar o perfil). */
+  updateUser: (user: AuthUser) => void;
+  /** Encerra a sessão no servidor (revoga o refresh token) e localmente. */
+  signOut: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextData | null>(null);
@@ -44,21 +44,35 @@ export function AuthProvider({
     null,
   );
 
-  function signIn(
-    nextUser: AuthUser,
-    nextAccessToken: string,
-    nextRefreshToken: string,
-  ) {
-    setUser(nextUser);
-    setAccessToken(nextAccessToken);
-    setRefreshToken(nextRefreshToken);
-  }
+  const signIn = useCallback(
+    (
+      nextUser: AuthUser,
+      nextAccessToken: string,
+      nextRefreshToken: string,
+    ) => {
+      setUser(nextUser);
+      setAccessToken(nextAccessToken);
+      setRefreshToken(nextRefreshToken);
+    },
+    [],
+  );
 
-  function signOut() {
+  const updateUser = useCallback((nextUser: AuthUser) => {
+    setUser(nextUser);
+  }, []);
+
+  const signOut = useCallback(async () => {
+    const token = refreshToken;
+
     setUser(null);
     setAccessToken(null);
     setRefreshToken(null);
-  }
+
+    if (token) {
+      // Revogação no servidor é "best effort": a sessão local já foi limpa.
+      await logoutRequest(token).catch(() => undefined);
+    }
+  }, [refreshToken]);
 
   const value = useMemo(
     () => ({
@@ -67,9 +81,10 @@ export function AuthProvider({
       refreshToken,
       isAuthenticated: Boolean(accessToken && user),
       signIn,
+      updateUser,
       signOut,
     }),
-    [user, accessToken, refreshToken],
+    [user, accessToken, refreshToken, signIn, updateUser, signOut],
   );
 
   return (

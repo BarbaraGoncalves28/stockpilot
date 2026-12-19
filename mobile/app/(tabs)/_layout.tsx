@@ -12,13 +12,14 @@ export default function TabsLayout() {
         header: ({ route }) =>
         route.name === "more" ? null : <AppNavbar />,
         tabBarHideOnKeyboard: true,
+        animation: "shift",
         tabBarStyle: {
           backgroundColor: "#050B14",
           borderTopWidth: 0,
           elevation: 0,
         },
         sceneStyle: {
-          paddingBottom: 72,
+          paddingBottom: 80,
           backgroundColor: "#050B14",
         },
       }}

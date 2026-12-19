@@ -114,13 +114,15 @@ export const styles = StyleSheet.create({
 
   flowRow: {
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "stretch",
     gap: 8,
     marginTop: 16,
   },
 
   flowItem: {
-    flex: 1,
+    flexGrow: 1,
+    flexBasis: "46%",
     minWidth: 0,
     minHeight: 82,
     flexDirection: "column",

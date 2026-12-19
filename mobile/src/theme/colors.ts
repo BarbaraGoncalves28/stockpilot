@@ -1,79 +1,122 @@
+/**
+ * Paleta oficial do StockPilot — identidade "dark neon".
+ *
+ * Fonte da verdade: tailwind.config.js (dark / text / neon / glass).
+ * As chaves antigas (brand, teal, amber, coral, neutral, surface...) foram
+ * mantidas para compatibilidade, mas agora apontam para a identidade escura,
+ * garantindo que todas as telas falem a mesma linguagem visual.
+ */
+
+const neon = {
+  green: "#00E599",
+  yellow: "#FFB800",
+  red: "#FF3366",
+  blue: "#00D1FF",
+  purple: "#9D4EDD",
+} as const;
+
+const dark = {
+  base: "#050B14",
+  card: "#0D1520",
+  cardHover: "#131D2C",
+  input: "#0B131E",
+  border: "#1E2A3B",
+  borderStrong: "#2A3A50",
+} as const;
+
 export const colors = {
+  neon,
+  dark,
+
+  glass: {
+    green: "rgba(0, 229, 153, 0.1)",
+    yellow: "rgba(255, 184, 0, 0.1)",
+    red: "rgba(255, 51, 102, 0.1)",
+    blue: "rgba(0, 209, 255, 0.1)",
+    purple: "rgba(157, 78, 221, 0.12)",
+  },
+
+  // Cor de marca = verde neon (ações primárias, foco, destaques)
   brand: {
-    50: "#F0EFFF",
-    100: "#E5E3FF",
-    200: "#D1CEFF",
-    300: "#B5B0FF",
-    400: "#918AFF",
-    500: "#635BFF",
-    600: "#554DFF",
-    700: "#4F46E5",
-    800: "#4338CA",
-    900: "#3730A3",
+    50: "rgba(0, 229, 153, 0.1)",
+    100: "rgba(0, 229, 153, 0.18)",
+    200: "rgba(0, 229, 153, 0.32)",
+    300: "#66F0C2",
+    400: "#33EAAD",
+    500: neon.green,
+    600: neon.green,
+    700: "#00C283",
+    800: "#00A06C",
+    900: "#007A52",
   },
 
+  // Sucesso / entradas
   teal: {
-    50: "#ECFDF8",
-    100: "#D1FAF1",
-    500: "#14B8A6",
-    600: "#0D9488",
-    700: "#0F766E",
+    50: "rgba(0, 229, 153, 0.1)",
+    100: "rgba(0, 229, 153, 0.22)",
+    500: neon.green,
+    600: neon.green,
+    700: "#33EAAD",
   },
 
+  // Atenção / estoque baixo
   amber: {
-    50: "#FFFBEB",
-    100: "#FEF3C7",
-    500: "#F59E0B",
-    600: "#D97706",
-    700: "#B45309",
+    50: "rgba(255, 184, 0, 0.1)",
+    100: "rgba(255, 184, 0, 0.22)",
+    500: neon.yellow,
+    600: neon.yellow,
+    700: "#FFC933",
   },
 
+  // Crítico / saídas / sem estoque
   coral: {
-    50: "#FFF1F1",
-    100: "#FFE0E0",
-    500: "#EF5B5B",
-    600: "#DC4545",
-    700: "#B93838",
+    50: "rgba(255, 51, 102, 0.1)",
+    100: "rgba(255, 51, 102, 0.28)",
+    500: neon.red,
+    600: neon.red,
+    700: "#FF6B8F",
   },
 
+  // Escala neutra invertida para o tema escuro
   neutral: {
-    0: "#FFFFFF",
-    50: "#F8FAFC",
-    100: "#F1F5F9",
-    200: "#E2E8F0",
-    300: "#CBD5E1",
-    400: "#94A3B8",
-    500: "#64748B",
-    600: "#475569",
-    700: "#334155",
-    800: "#1E293B",
-    900: "#0F172A",
+    0: dark.card,
+    50: dark.input,
+    100: dark.cardHover,
+    200: dark.border,
+    300: dark.borderStrong,
+    400: "#65758D",
+    500: "#8B9BB4",
+    600: "#A9B6C9",
+    700: "#C9D3E1",
+    800: "#E2E8F0",
+    900: "#FFFFFF",
   },
 
   background: {
-    light: "#F6F8FC",
-    dark: "#0B1020",
+    light: dark.base,
+    dark: dark.base,
   },
 
   surface: {
-    light: "#FFFFFF",
-    dark: "#121A2B",
+    light: dark.card,
+    dark: dark.card,
   },
 
   text: {
-    primary: "#172033",
-    secondary: "#667085",
-    muted: "#98A2B3",
-    inverse: "#FFFFFF",
+    primary: "#FFFFFF",
+    secondary: "#8B9BB4",
+    muted: "#65758D",
+    // Texto sobre fundos neon (botões primários)
+    inverse: dark.base,
   },
 
   border: {
-    light: "#E7EBF2",
-    dark: "#253047",
+    light: dark.border,
+    dark: dark.border,
   },
 
-  success: "#16A34A",
-  warning: "#F59E0B",
-  danger: "#EF5B5B",
-  info: "#3B82F6",
+  success: neon.green,
+  warning: neon.yellow,
+  danger: neon.red,
+  info: neon.blue,
 } as const;

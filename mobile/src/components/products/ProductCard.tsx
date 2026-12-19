@@ -1,5 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
-import { Text, TouchableOpacity, View } from "react-native";
+import { Text, View } from "react-native";
+
+import { PressableScale } from "../motion";
 import type { Product } from "../../modules/products/product.types";
 import { styles } from "./ProductCard.styles";
 
@@ -17,7 +19,7 @@ export function ProductCard({ product, onPress }: Props) {
   const label = out ? "Sem estoque" : low ? "Estoque baixo" : "Em estoque";
 
   return (
-    <TouchableOpacity activeOpacity={0.85} onPress={onPress} style={[styles.card, { borderLeftColor: color }]}>
+    <PressableScale accessibilityRole="button" onPress={onPress} scaleTo={0.98} style={[styles.card, { borderLeftColor: color }]}>
       <View style={styles.info}>
         <Text numberOfLines={1} style={styles.name}>{product.name}</Text>
         <Text style={styles.sku}>{product.sku}</Text>
@@ -43,6 +45,6 @@ export function ProductCard({ product, onPress }: Props) {
       </View>
 
       <Ionicons name="chevron-forward" size={20} color="#A9C9F5" />
-    </TouchableOpacity>
+    </PressableScale>
   );
 }

@@ -9,6 +9,12 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 
 import { colors } from "../../../src/theme/colors";
+import { useState } from "react";
+
+import { useAuth } from "../../../src/auth/AuthContext";
+import { FadeIn, PressableScale } from "../../../src/components/motion";
+import { ConfirmDialog, UserAvatar } from "../../../src/components/ui";
+import { useNotifications } from "../../../src/modules/notifications/NotificationsContext";
 import {
   radius,
   shadows,
@@ -74,6 +80,18 @@ function MenuItem({
 
 export default function MoreScreen() {
   const router = useRouter();
+  const { user, signOut } = useAuth();
+  const { unreadCount } = useNotifications();
+  const [logoutDialog, setLogoutDialog] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  async function handleLogout() {
+    setLoggingOut(true);
+    await signOut();
+    setLoggingOut(false);
+    setLogoutDialog(false);
+    router.replace("/");
+  }
 
   return (
     <View style={styles.container}>
@@ -81,7 +99,7 @@ export default function MoreScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
       >
-        <View style={styles.header}>
+        <FadeIn index={0} style={styles.header}>
           <Text style={styles.eyebrow}>
             CONFIGURAÇÕES
           </Text>
@@ -94,9 +112,9 @@ export default function MoreScreen() {
             Gerencie recursos e configurações do
             StockPilot.
           </Text>
-        </View>
+        </FadeIn>
 
-        <View style={styles.section}>
+        <FadeIn index={1} style={styles.section}>
           <Text style={styles.sectionTitle}>
             Cadastros
           </Text>
@@ -123,15 +141,15 @@ export default function MoreScreen() {
               icon="business-outline"
               title="Fornecedores"
               description="Gerencie os fornecedores dos seus produtos."
-              accent={colors.teal[500]}
+              accent={colors.neon.blue}
               onPress={() =>
                 router.push("/(tabs)/more/suppliers")
               }
             />
           </View>
-        </View>
+        </FadeIn>
 
-        <View style={styles.section}>
+        <FadeIn index={2} style={styles.section}>
           <Text style={styles.sectionTitle}>
             Inteligência
           </Text>
@@ -175,42 +193,125 @@ export default function MoreScreen() {
     color={colors.text.muted}
   />
 </Pressable>
-        </View>
+        </FadeIn>
 
-        <View style={styles.section}>
+        <FadeIn index={3} style={styles.section}>
           <Text style={styles.sectionTitle}>
             Conta
           </Text>
 
-          <View style={styles.accountCard}>
-            <View style={styles.accountIcon}>
+          <View style={[styles.menuCard, styles.accountList]}>
+            <PressableScale
+              accessibilityRole="button"
+              accessibilityLabel="Abrir meu perfil"
+              scaleTo={0.98}
+              onPress={() => router.push("/profile")}
+              style={styles.accountCard}
+            >
+              <View style={styles.accountAvatar}>
+                <UserAvatar
+                  name={user?.name}
+                  avatarUrl={user?.avatar_url}
+                  size={46}
+                />
+              </View>
+
+              <View style={styles.accountContent}>
+                <Text numberOfLines={1} style={styles.accountTitle}>
+                  {user?.name ?? "Meu perfil"}
+                </Text>
+
+                <Text numberOfLines={1} style={styles.accountDescription}>
+                  Perfil, foto e segurança da conta
+                </Text>
+              </View>
+
               <Ionicons
-                name="person-outline"
-                size={21}
-                color={colors.brand[600]}
+                name="chevron-forward"
+                size={19}
+                color={colors.text.muted}
               />
-            </View>
+            </PressableScale>
 
-            <View style={styles.accountContent}>
-              <Text style={styles.accountTitle}>
-                Perfil e configurações
-              </Text>
+            <View style={styles.divider} />
 
-              <Text style={styles.accountDescription}>
-                Preferências da conta e configurações
-                do aplicativo.
-              </Text>
-            </View>
+            <PressableScale
+              accessibilityRole="button"
+              scaleTo={0.98}
+              onPress={() => router.push("/notifications")}
+              style={styles.accountCard}
+            >
+              <View
+                style={[
+                  styles.accountIcon,
+                  { backgroundColor: colors.glass.yellow },
+                ]}
+              >
+                <Ionicons
+                  name="notifications-outline"
+                  size={21}
+                  color={colors.neon.yellow}
+                />
+              </View>
 
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>
-                EM BREVE
-              </Text>
-            </View>
+              <View style={styles.accountContent}>
+                <Text style={styles.accountTitle}>Notificações</Text>
+                <Text style={styles.accountDescription}>
+                  Alertas de estoque e atividade recente
+                </Text>
+              </View>
+
+              {unreadCount > 0 ? (
+                <View style={styles.badge}>
+                  <Text style={styles.badgeText}>
+                    {unreadCount > 99 ? "99+" : unreadCount}
+                  </Text>
+                </View>
+              ) : null}
+
+              <Ionicons
+                name="chevron-forward"
+                size={19}
+                color={colors.text.muted}
+              />
+            </PressableScale>
+
+            <View style={styles.divider} />
+
+            <PressableScale
+              accessibilityRole="button"
+              scaleTo={0.98}
+              onPress={() => setLogoutDialog(true)}
+              style={styles.accountCard}
+            >
+              <View
+                style={[
+                  styles.accountIcon,
+                  { backgroundColor: colors.glass.red },
+                ]}
+              >
+                <Ionicons
+                  name="log-out-outline"
+                  size={21}
+                  color={colors.neon.red}
+                />
+              </View>
+
+              <View style={styles.accountContent}>
+                <Text
+                  style={[styles.accountTitle, { color: colors.neon.red }]}
+                >
+                  Sair da conta
+                </Text>
+                <Text style={styles.accountDescription}>
+                  Encerrar a sessão neste aparelho
+                </Text>
+              </View>
+            </PressableScale>
           </View>
-        </View>
+        </FadeIn>
 
-        <View style={styles.footer}>
+        <FadeIn index={4} style={styles.footer}>
           <Text style={styles.footerTitle}>
             StockPilot
           </Text>
@@ -218,8 +319,21 @@ export default function MoreScreen() {
           <Text style={styles.footerText}>
             Gestão inteligente de estoque.
           </Text>
-        </View>
+        </FadeIn>
       </ScrollView>
+
+      <ConfirmDialog
+        visible={logoutDialog}
+        tone="danger"
+        icon="log-out-outline"
+        title="Sair da conta?"
+        message="Você precisará entrar novamente com seu e-mail e senha para acessar o StockPilot."
+        confirmLabel="Sair"
+        cancelLabel="Cancelar"
+        loading={loggingOut}
+        onConfirm={handleLogout}
+        onCancel={() => setLogoutDialog(false)}
+      />
     </View>
   );
 }
@@ -374,28 +488,36 @@ const styles = StyleSheet.create({
   },
 
   badge: {
-    backgroundColor: colors.neutral[100],
+    minWidth: 24,
+    height: 22,
+    marginRight: spacing[2],
+    paddingHorizontal: 7,
     borderRadius: radius.full,
-    paddingHorizontal: spacing[2],
-    paddingVertical: 5,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: colors.neon.red,
   },
 
   badgeText: {
-    color: colors.text.secondary,
-    fontSize: 9,
+    color: "#FFFFFF",
+    fontSize: 11,
     fontWeight: "800",
-    letterSpacing: 0.5,
+  },
+
+  accountList: {
+    marginTop: spacing[3],
   },
 
   accountCard: {
-    backgroundColor: colors.surface.light,
-    borderRadius: radius.xl,
-    borderWidth: 1,
-    borderColor: colors.border.light,
-    padding: spacing[4],
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
+    minHeight: 74,
     flexDirection: "row",
     alignItems: "center",
-    ...shadows.soft,
+  },
+
+  accountAvatar: {
+    marginRight: spacing[3],
   },
 
   accountIcon: {

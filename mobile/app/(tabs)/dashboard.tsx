@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import {
-  ActivityIndicator,
   RefreshControl,
   ScrollView,
   Text,
@@ -11,6 +10,11 @@ import { router } from "expo-router";
 
 import { useAuth } from "../../src/auth/AuthContext";
 import { colors } from "../../src/theme/colors";
+import {
+  BrandLoader,
+  FadeIn,
+  PressableScale,
+} from "../../src/components/motion";
 
 import { useDashboard } from "../../src/modules/dashboard/hooks/useDashboard";
 import { useDashboardMovements } from "../../src/modules/dashboard/hooks/useDashboardMovements";
@@ -54,34 +58,21 @@ export default function DashboardScreen() {
   }, [accessToken]);
 
   if (!accessToken || !user) {
-    return (
-      <View style={styles.centered}>
-        <ActivityIndicator size="large" color={colors.brand[500]} />
-      </View>
-    );
+    return <BrandLoader />;
   }
 
   if (loading && !summary) {
     return (
-      <View style={styles.centered}>
-        <View style={styles.loadingIcon}>
-          <ActivityIndicator size="small" color={colors.brand[500]} />
-        </View>
-
-        <Text style={styles.loadingTitle}>
-          Carregando dashboard
-        </Text>
-
-        <Text style={styles.loadingDescription}>
-          Buscando os dados mais recentes do seu estoque.
-        </Text>
-      </View>
+      <BrandLoader
+        title="Carregando dashboard"
+        description="Buscando os dados mais recentes do seu estoque."
+      />
     );
   }
 
   if (error && !summary) {
     return (
-      <View style={styles.centered}>
+      <FadeIn from="scale" style={styles.centered}>
         <View style={styles.errorIcon}>
           <Text style={styles.errorIconText}>!</Text>
         </View>
@@ -92,16 +83,15 @@ export default function DashboardScreen() {
 
         <Text style={styles.errorDescription}>{error}</Text>
 
-        <TouchableOpacity
-          activeOpacity={0.85}
+        <PressableScale
           onPress={() => loadDashboard()}
           style={styles.retryButton}
         >
           <Text style={styles.retryButtonText}>
             Tentar novamente
           </Text>
-        </TouchableOpacity>
-      </View>
+        </PressableScale>
+      </FadeIn>
     );
   }
 
@@ -139,7 +129,7 @@ export default function DashboardScreen() {
 
         <DashboardStats summary={summary} />
 
-        <View style={styles.section}>
+        <FadeIn index={5} delay={120} style={styles.section}>
           <View style={styles.intelligenceCard}>
             <IntelligenceAlerts
               alerts={alerts}
@@ -151,16 +141,18 @@ export default function DashboardScreen() {
               }
             />
           </View>
-        </View>
+        </FadeIn>
 
-        <StockFlow
-          summary={summary}
-          selectedPeriod={selectedPeriod}
-          periodLoading={periodLoading}
-          onPeriodChange={handlePeriodChange}
-        />
+        <FadeIn index={6} delay={120}>
+          <StockFlow
+            summary={summary}
+            selectedPeriod={selectedPeriod}
+            periodLoading={periodLoading}
+            onPeriodChange={handlePeriodChange}
+          />
+        </FadeIn>
 
-        <View style={styles.section}>
+        <FadeIn index={7} delay={120} style={styles.section}>
           <MovementChart
             data={chartData}
             loading={movementsLoading}
@@ -170,7 +162,7 @@ export default function DashboardScreen() {
             onToggleMenu={togglePeriodMenu}
             onSelectPeriod={handleMovementPeriodChange}
           />
-        </View>
+        </FadeIn>
 
         <View style={styles.footerSpace} />
       </ScrollView>

@@ -2,9 +2,8 @@ import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
   card: {
-    flex: 1,
     minWidth: 0,
-    minHeight: 158,
+    minHeight: 150,
     padding: 16,
     borderRadius: 16,
     borderWidth: 1,
@@ -16,6 +15,16 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.22,
     shadowRadius: 8,
     elevation: 3,
+  },
+
+  glow: {
+    position: "absolute",
+    top: -60,
+    right: -60,
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    opacity: 0.55,
   },
 
   cardHeader: {
@@ -49,7 +58,7 @@ export const styles = StyleSheet.create({
   },
 
   description: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: "600",
   },
 });

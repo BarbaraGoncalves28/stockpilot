@@ -20,6 +20,7 @@ import type {
   Category,
 } from "../../../../src/modules/categories/category.types";
 import { colors } from "../../../../src/theme/colors";
+import { FadeIn, PressableScale } from "../../../../src/components/motion";
 import {
   radius,
   shadows,
@@ -301,7 +302,11 @@ function handlePageChange(targetPage: number) {
         keyExtractor={(item) =>
           String(item.id)
         }
-        renderItem={renderCategory}
+        renderItem={(info) => (
+          <FadeIn index={info.index} delay={60}>
+            {renderCategory(info)}
+          </FadeIn>
+        )}
         contentContainerStyle={
           categories.length === 0
             ? styles.emptyList
@@ -341,7 +346,9 @@ function handlePageChange(targetPage: number) {
                 </View>
 
                 {isAdmin ? (
-                  <Pressable
+                  <PressableScale
+                    accessibilityRole="button"
+                    accessibilityLabel="Nova categoria"
                     style={styles.addButton}
                     onPress={() =>
                       router.push(
@@ -350,10 +357,11 @@ function handlePageChange(targetPage: number) {
                   >
                     <Ionicons
                       name="add"
-                      size={23}
+                      size={20}
                       color={colors.text.inverse}
                     />
-                  </Pressable>
+                    <Text style={styles.addButtonText}>Nova</Text>
+                  </PressableScale>
                 ) : null}
               </View>
 
@@ -563,13 +571,21 @@ const styles = StyleSheet.create({
   },
 
   addButton: {
-    width: 42,
     height: 42,
+    flexDirection: "row",
+    gap: 6,
+    paddingHorizontal: spacing[4],
     borderRadius: radius.md,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: colors.brand[500],
     ...shadows.floating,
+  },
+
+  addButtonText: {
+    color: colors.text.inverse,
+    fontSize: 14,
+    fontWeight: "800",
   },
 
   summaryCard: {

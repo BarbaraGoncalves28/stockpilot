@@ -479,7 +479,7 @@ useEffect(() => {
 
   {categoryDropdownOpen && !categoriesLoading && (
     <ScrollView
-      style={[styles.dropdownList, { backgroundColor: "#FFFFFF", zIndex: 10000, elevation: 10000 }]}
+      style={[styles.dropdownList, { backgroundColor: colors.surface.light, zIndex: 10000, elevation: 10000 }]}
       nestedScrollEnabled
       keyboardShouldPersistTaps="handled"
     >
@@ -557,8 +557,8 @@ useEffect(() => {
 
   {supplierDropdownOpen && !suppliersLoading && (
     <ScrollView
-      style={[styles.dropdownList, { backgroundColor: "#FFFFFF", zIndex: 10000, elevation: 10000 }]}
-      contentContainerStyle={{ zIndex: undefined, backgroundColor: "#FFFFFF" }}
+      style={[styles.dropdownList, { backgroundColor: colors.surface.light, zIndex: 10000, elevation: 10000 }]}
+      contentContainerStyle={{ zIndex: undefined, backgroundColor: colors.surface.light }}
             nestedScrollEnabled
       keyboardShouldPersistTaps="handled"
     >
@@ -1035,7 +1035,7 @@ dropdownList: {
     borderWidth: 1,
     borderColor: colors.border.light,
     borderRadius: radius.lg,
-    backgroundColor:  "#FFFFFF",
+    backgroundColor: colors.surface.light,
     overflow: "hidden",
   },
 });

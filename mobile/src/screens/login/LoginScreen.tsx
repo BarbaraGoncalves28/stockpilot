@@ -10,6 +10,15 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
+import {
+  AmbientGlow,
+  FadeIn,
+  Floating,
+  PressableScale,
+} from "../../components/motion";
+import { useState } from "react";
+
+import { ConfirmDialog } from "../../components/ui";
 import LoginField from "./LoginField";
 import { useLogin } from "./useLogin";
 import { C, s } from "../../styles/screens/login.styles";
@@ -17,6 +26,7 @@ import { C, s } from "../../styles/screens/login.styles";
 export default function LoginScreen() {
   const { width } = useWindowDimensions();
   const compact = width < 600;
+  const [forgotDialog, setForgotDialog] = useState(false);
 
   const {
     email,
@@ -33,6 +43,7 @@ export default function LoginScreen() {
 
   return (
     <SafeAreaView style={s.safe}>
+      <AmbientGlow />
       <KeyboardAvoidingView
         style={s.flex}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -42,32 +53,34 @@ export default function LoginScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <View style={[s.card, compact && s.cardCompact]}>
+          <FadeIn from="scale" duration={600} style={[s.card, compact && s.cardCompact]}>
             <View style={s.brand}>
-              <View style={s.brandTop}>
+              <FadeIn from="left" delay={150} style={s.brandTop}>
                 <Image
                   source={require("../../../assets/img/logo.png")}
                   style={s.logo}
                   resizeMode="contain"
                 />
-              </View>
+              </FadeIn>
 
-              <View style={s.intro}>
+              <FadeIn index={3} delay={150} style={s.intro}>
                 <Text style={s.tagline}>
                   Controle seu estoque,{"\n"}impulsione o seu negócio.
                 </Text>
-              </View>
+              </FadeIn>
 
-              <View pointerEvents="none" style={s.photoArea}>
+              <FadeIn from="right" delay={250} distance={30} pointerEvents="none" style={s.photoArea}>
+                <Floating distance={4} style={{ flex: 1 }}>
                 <Image
                   source={require("../../../assets/img/widget-status.jpg")}
                   style={s.statusImage}
                   resizeMode="cover"
                 />
-              </View>
+                </Floating>
+              </FadeIn>
             </View>
 
-            <View style={s.benefits}>
+            <FadeIn index={5} delay={150} style={s.benefits}>
               <View style={s.benefit}>
                 <Ionicons name="wallet-outline" size={23} color={C.green} />
                 <Text style={s.benefitText}>Mais{"\n"}organização</Text>
@@ -82,9 +95,9 @@ export default function LoginScreen() {
                 <Ionicons name="analytics-outline" size={23} color={C.green} />
                 <Text style={s.benefitText}>Decisões{"\n"}mais inteligentes</Text>
               </View>
-            </View>
+            </FadeIn>
 
-            <View style={s.formPanel}>
+            <FadeIn index={7} delay={150} style={s.formPanel}>
               <Text style={s.title}>Entrar</Text>
               <Text style={s.subtitle}>
                 Acesse sua conta e continue gerenciando{"\n"}seu estoque com facilidade.
@@ -120,7 +133,8 @@ export default function LoginScreen() {
                   </Pressable>
 
                   <Pressable
-                    onPress={() => {}}
+                    accessibilityRole="button"
+                    onPress={() => setForgotDialog(true)}
                     hitSlop={8}
                     style={({ pressed }) => pressed && s.forgotPressed}
                   >
@@ -130,12 +144,9 @@ export default function LoginScreen() {
 
                 {!!error && <Text style={s.error}>{error}</Text>}
 
-                <Pressable
-                  style={({ pressed }) => [
-                    s.submit,
-                    pressed && s.submitPressed,
-                    loading && { opacity: 0.65 },
-                  ]}
+                <PressableScale
+                  accessibilityRole="button"
+                  style={[s.submit, loading && { opacity: 0.65 }]}
                   onPress={handleLogin}
                   disabled={loading}
                 >
@@ -145,7 +156,7 @@ export default function LoginScreen() {
                   {!loading && (
                     <Ionicons name="arrow-forward" size={21} color={C.bg} />
                   )}
-                </Pressable>
+                </PressableScale>
 
                 <View style={s.separator}>
                   <View style={s.separatorLine} />
@@ -153,17 +164,15 @@ export default function LoginScreen() {
                   <View style={s.separatorLine} />
                 </View>
 
-                <Pressable
-                  style={({ pressed }) => [
-                    s.registerButton,
-                    pressed && s.registerButtonPressed,
-                  ]}
+                <PressableScale
+                  accessibilityRole="button"
+                  style={s.registerButton}
                   onPress={handleRegister}
                   disabled={loading}
                 >
                   <Ionicons name="person-add-outline" size={21} color={C.white} />
                   <Text style={s.registerText}>Criar uma conta</Text>
-                </Pressable>
+                </PressableScale>
               </View>
 
               <View style={s.mobileFooter}>
@@ -175,10 +184,20 @@ export default function LoginScreen() {
                 <View style={s.footerDivider} />
                 <Text style={s.footerPhrase}>Seu estoque sob controle.</Text>
               </View>
-            </View>
-          </View>
+            </FadeIn>
+          </FadeIn>
         </ScrollView>
       </KeyboardAvoidingView>
+
+      <ConfirmDialog
+        visible={forgotDialog}
+        tone="info"
+        icon="key-outline"
+        title="Recuperar senha"
+        message="O envio de e-mail de recuperação ainda não está disponível. Se você ainda tem acesso à conta em outro aparelho, troque a senha em Perfil › Segurança. Caso contrário, fale com o administrador do StockPilot."
+        confirmLabel="Entendi"
+        onConfirm={() => setForgotDialog(false)}
+      />
     </SafeAreaView>
   );
 }
