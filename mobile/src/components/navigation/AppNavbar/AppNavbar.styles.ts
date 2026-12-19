@@ -30,30 +30,34 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
   },
 
-  notificationDot: {
+  badge: {
     position: "absolute",
-    top: 7,
-    right: 8,
-    width: 7,
-    height: 7,
-    borderRadius: 3.5,
-    backgroundColor: "#FF3366",
-  },
-
-  avatar: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: "#00E599",
-    backgroundColor: "#0D1520",
+    top: 4,
+    right: 2,
+    minWidth: 18,
+    height: 18,
+    paddingHorizontal: 4,
+    borderRadius: 9,
     alignItems: "center",
     justifyContent: "center",
+    backgroundColor: "#FF3366",
+    borderWidth: 2,
+    borderColor: "#050B14",
   },
 
-  avatarText: {
+  badgeHalo: {
+    position: "absolute",
+    top: 4,
+    right: 2,
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    backgroundColor: "rgba(255, 51, 102, 0.5)",
+  },
+
+  badgeText: {
     color: "#FFFFFF",
-    fontSize: 12,
-    fontWeight: "600",
+    fontSize: 9,
+    fontWeight: "800",
   },
 });

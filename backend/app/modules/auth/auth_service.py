@@ -10,8 +10,10 @@ from app.core.security import (
 from app.models.session import Session
 from app.models.user import User
 from app.modules.auth.auth_schema import (
+    ChangePasswordRequest,
     LoginRequest,
     RegisterRequest,
+    UpdateProfileRequest,
 )
 from sqlalchemy import select
 from sqlalchemy.orm import Session as DatabaseSession
@@ -198,3 +200,80 @@ def list_users(
     return list(
         db.scalars(statement).all()
     )
+
+class EmailAlreadyInUseError(ValueError):
+    pass
+
+
+class InvalidCurrentPasswordError(ValueError):
+    pass
+
+
+def update_profile(
+    db: DatabaseSession,
+    user: User,
+    data: UpdateProfileRequest,
+) -> User:
+    if data.name is not None:
+        user.name = data.name
+
+    if data.email is not None:
+        email = data.email.lower().strip()
+
+        if email != user.email:
+            existing_user = db.scalar(
+                select(User).where(
+                    User.email == email,
+                    User.id != user.id,
+                )
+            )
+
+            if existing_user:
+                raise EmailAlreadyInUseError(
+                    "User with this email already exists."
+                )
+
+            user.email = email
+
+    db.commit()
+    db.refresh(user)
+
+    return user
+
+
+def change_password(
+    db: DatabaseSession,
+    user: User,
+    data: ChangePasswordRequest,
+) -> None:
+    if not verify_password(
+        data.current_password,
+        user.password_hash,
+    ):
+        raise InvalidCurrentPasswordError(
+            "Current password is incorrect."
+        )
+
+    if data.current_password == data.new_password:
+        raise ValueError(
+            "New password must be different from the current one."
+        )
+
+    user.password_hash = hash_password(
+        data.new_password
+    )
+
+    db.commit()
+
+
+def update_avatar(
+    db: DatabaseSession,
+    user: User,
+    avatar: str | None,
+) -> User:
+    user.avatar_url = avatar
+
+    db.commit()
+    db.refresh(user)
+
+    return user

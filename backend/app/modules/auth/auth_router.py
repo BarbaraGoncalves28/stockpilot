@@ -4,18 +4,26 @@ from app.modules.auth.auth_dependencies import (
     get_current_user,
 )
 from app.modules.auth.auth_schema import (
+    ChangePasswordRequest,
     LoginRequest,
     LoginResponse,
     RefreshTokenRequest,
     RegisterRequest,
+    UpdateAvatarRequest,
+    UpdateProfileRequest,
     UserResponse,
 )
 from app.modules.auth.auth_service import (
+    EmailAlreadyInUseError,
+    InvalidCurrentPasswordError,
+    change_password,
     list_users,
     login_user,
     logout_user,
     refresh_access_token,
     register_user,
+    update_avatar,
+    update_profile,
 )
 from app.modules.auth.role_dependencies import (
     require_admin,
@@ -144,6 +152,89 @@ def me(
     ),
 ):
     return current_user
+
+@router.patch(
+    "/me",
+    response_model=UserResponse,
+)
+def update_me(
+    data: UpdateProfileRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    try:
+        return update_profile(
+            db,
+            current_user,
+            data,
+        )
+
+    except EmailAlreadyInUseError as error:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=str(error),
+        ) from error
+
+
+@router.post(
+    "/me/password",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def update_my_password(
+    data: ChangePasswordRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    try:
+        change_password(
+            db,
+            current_user,
+            data,
+        )
+
+    except InvalidCurrentPasswordError as error:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(error),
+        ) from error
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(error),
+        ) from error
+
+
+@router.put(
+    "/me/avatar",
+    response_model=UserResponse,
+)
+def update_my_avatar(
+    data: UpdateAvatarRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    return update_avatar(
+        db,
+        current_user,
+        data.avatar,
+    )
+
+
+@router.delete(
+    "/me/avatar",
+    response_model=UserResponse,
+)
+def remove_my_avatar(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    return update_avatar(
+        db,
+        current_user,
+        None,
+    )
+
 
 @router.get(
     "/users",

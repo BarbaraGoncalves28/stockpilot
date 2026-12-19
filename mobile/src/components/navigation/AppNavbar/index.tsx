@@ -1,39 +1,18 @@
-import { useMemo } from "react";
-import {
-  Image,
-  Text,
-  TouchableOpacity,
-  View,
-  Alert,
-} from "react-native";
+import { Image, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 
 import { useAuth } from "../../../auth/AuthContext";
+import { useNotifications } from "../../../modules/notifications/NotificationsContext";
+import { PressableScale, Pulse } from "../../motion";
+import { UserAvatar } from "../../ui";
 import { styles } from "./AppNavbar.styles";
 
 export function AppNavbar() {
   const { user } = useAuth();
+  const { unreadCount } = useNotifications();
 
-  const initials = useMemo(() => {
-    const parts = (user?.name ?? "Usuário")
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean);
-
-    if (parts.length === 0) return "U";
-    if (parts.length === 1) {
-      return parts[0].slice(0, 1).toUpperCase();
-    }
-
-    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-  }, [user?.name]);
-
-  function handleNotifications() {
-    Alert.alert(
-      "Notificações",
-      "A central de notificações será integrada em uma próxima etapa.",
-    );
-  }
+  const badge = unreadCount > 9 ? "9+" : String(unreadCount);
 
   return (
     <View style={styles.container}>
@@ -45,36 +24,50 @@ export function AppNavbar() {
       />
 
       <View style={styles.actions}>
-        <TouchableOpacity
+        <PressableScale
           accessibilityRole="button"
-          accessibilityLabel="Abrir notificações"
-          activeOpacity={0.7}
-          onPress={handleNotifications}
+          accessibilityLabel={
+            unreadCount > 0
+              ? `Abrir notificações, ${unreadCount} não lidas`
+              : "Abrir notificações"
+          }
+          scaleTo={0.9}
+          onPress={() => router.push("/notifications")}
           style={styles.iconButton}
         >
           <Ionicons
-            name="notifications-outline"
-            size={25}
+            name={unreadCount > 0 ? "notifications" : "notifications-outline"}
+            size={24}
             color="#FFFFFF"
           />
 
-          <View style={styles.notificationDot} />
-        </TouchableOpacity>
+          {unreadCount > 0 ? (
+            <>
+              <Pulse
+                minOpacity={0}
+                maxScale={1.6}
+                duration={1300}
+                style={styles.badgeHalo}
+              />
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>{badge}</Text>
+              </View>
+            </>
+          ) : null}
+        </PressableScale>
 
-        <TouchableOpacity
+        <PressableScale
           accessibilityRole="button"
-          accessibilityLabel={`Perfil de ${user?.name ?? "usuário"}`}
-          activeOpacity={0.7}
-          style={styles.avatar}
-          onPress={() =>
-            Alert.alert(
-              user?.name ?? "Perfil",
-              user?.email ?? "Usuário autenticado",
-            )
-          }
+          accessibilityLabel={`Abrir perfil de ${user?.name ?? "usuário"}`}
+          scaleTo={0.9}
+          onPress={() => router.push("/profile")}
         >
-          <Text style={styles.avatarText}>{initials}</Text>
-        </TouchableOpacity>
+          <UserAvatar
+            name={user?.name}
+            avatarUrl={user?.avatar_url}
+            size={40}
+          />
+        </PressableScale>
       </View>
     </View>
   );

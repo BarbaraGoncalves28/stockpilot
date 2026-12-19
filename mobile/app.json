@@ -28,7 +28,14 @@
       }
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "O StockPilot usa suas fotos para definir a imagem do seu perfil.",
+          "cameraPermission": "O StockPilot usa a câmera para você tirar a foto do seu perfil."
+        }
+      ]
     ]
   }
 }

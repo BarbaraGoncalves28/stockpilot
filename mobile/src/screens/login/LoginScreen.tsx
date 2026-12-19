@@ -16,6 +16,9 @@ import {
   Floating,
   PressableScale,
 } from "../../components/motion";
+import { useState } from "react";
+
+import { ConfirmDialog } from "../../components/ui";
 import LoginField from "./LoginField";
 import { useLogin } from "./useLogin";
 import { C, s } from "../../styles/screens/login.styles";
@@ -23,6 +26,7 @@ import { C, s } from "../../styles/screens/login.styles";
 export default function LoginScreen() {
   const { width } = useWindowDimensions();
   const compact = width < 600;
+  const [forgotDialog, setForgotDialog] = useState(false);
 
   const {
     email,
@@ -129,7 +133,8 @@ export default function LoginScreen() {
                   </Pressable>
 
                   <Pressable
-                    onPress={() => {}}
+                    accessibilityRole="button"
+                    onPress={() => setForgotDialog(true)}
                     hitSlop={8}
                     style={({ pressed }) => pressed && s.forgotPressed}
                   >
@@ -183,6 +188,16 @@ export default function LoginScreen() {
           </FadeIn>
         </ScrollView>
       </KeyboardAvoidingView>
+
+      <ConfirmDialog
+        visible={forgotDialog}
+        tone="info"
+        icon="key-outline"
+        title="Recuperar senha"
+        message="O envio de e-mail de recuperação ainda não está disponível. Se você ainda tem acesso à conta em outro aparelho, troque a senha em Perfil › Segurança. Caso contrário, fale com o administrador do StockPilot."
+        confirmLabel="Entendi"
+        onConfirm={() => setForgotDialog(false)}
+      />
     </SafeAreaView>
   );
 }

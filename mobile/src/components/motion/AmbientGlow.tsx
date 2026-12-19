@@ -51,7 +51,7 @@ export function AmbientGlow({ orbs = defaultOrbs }: { orbs?: Orb[] }) {
   }, [breath, reduced]);
 
   return (
-    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+    <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.clip]}>
       {orbs.map((orb, index) => {
         const { color, size, ...position } = orb;
 
@@ -99,6 +99,10 @@ export function AmbientGlow({ orbs = defaultOrbs }: { orbs?: Orb[] }) {
 }
 
 const styles = StyleSheet.create({
+  clip: {
+    overflow: "hidden",
+  },
+
   orb: {
     position: "absolute",
     alignItems: "center",
